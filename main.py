@@ -4,7 +4,6 @@ import pandas as pd
 import numpy as np
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
-from scipy.stats import pearsonr
 from PyQt6.QtWidgets import (
     QApplication,
     QMainWindow,
@@ -27,25 +26,12 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtCore import Qt, QSettings
 from PyQt6.QtGui import QAction
 
-# Import custom modules
-from modules.baseline import (
-    baseline_correction,
-    get_baseline_methods,
-    get_baseline_with_raw,
-)
-from modules.plotting import (
-    setup_originlab_style,
-    format_originlab_plot,
-    create_originlab_legend,
-)
 from modules.file_converter import (
     convert_jws_with_fallback,
     load_ylk_file,
-    save_ylk_file,
     ylk_to_dataframe,
 )
-from modules.data_processing import preprocess_data, calculate_correlation_matrix
-from modules.version import get_app_info
+from modules.data_processing import preprocess_data
 
 
 class FTIRAnalyzer(QMainWindow):
