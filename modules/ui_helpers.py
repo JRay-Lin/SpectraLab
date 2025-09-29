@@ -93,14 +93,15 @@ def is_similar_range(file_range, reference_ranges, tolerance=50):
 def hide_crosshairs(analyzer):
     """
     Hide crosshairs and coordinate text
-    
+
     Parameters:
     analyzer: FTIRAnalyzer instance
     """
-    if hasattr(analyzer, "crosshair_h"):
+    if hasattr(analyzer, "crosshair_h") and analyzer.crosshair_h is not None:
         analyzer.crosshair_h.set_visible(False)
+    if hasattr(analyzer, "crosshair_v") and analyzer.crosshair_v is not None:
         analyzer.crosshair_v.set_visible(False)
-    if hasattr(analyzer, "coord_text"):
+    if hasattr(analyzer, "coord_text") and analyzer.coord_text is not None:
         analyzer.coord_text.set_visible(False)
     analyzer.canvas.draw()
 
@@ -280,8 +281,8 @@ def on_main_plot_hover(analyzer, event):
     xlim = analyzer.ax.get_xlim()
     ylim = analyzer.ax.get_ylim()
 
-    # Create crosshairs if they don't exist
-    if not hasattr(analyzer, "crosshair_h"):
+    # Create crosshairs if they don't exist or are None
+    if not hasattr(analyzer, "crosshair_h") or analyzer.crosshair_h is None:
         analyzer.crosshair_h = analyzer.ax.axhline(
             y=event.ydata, color="gray", linestyle="--", alpha=0.7, linewidth=0.8
         )
@@ -302,7 +303,7 @@ def on_main_plot_hover(analyzer, event):
     absorbance = event.ydata
 
     # Create or update text display
-    if not hasattr(analyzer, "coord_text"):
+    if not hasattr(analyzer, "coord_text") or analyzer.coord_text is None:
         # Position text at bottom left of the plot
         analyzer.coord_text = analyzer.ax.text(
             0.02,
