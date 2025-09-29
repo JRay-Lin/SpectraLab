@@ -1,7 +1,8 @@
 [project]
-name = "ftir-tools"
-version = "1.1.0"
-description = "Add your description here"
+name = "SpectraLab"
+description = "SpectraLab is a software tool for FTIR spectral analysis."
+version = "1.1.1"
+changes = "In 1.1.1, fix the problem that the \"show coordinates on hover\" did not work correctly."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
