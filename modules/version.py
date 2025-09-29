@@ -10,15 +10,15 @@ def get_version():
     """
     try:
         # Get the project root directory
-        if getattr(sys, 'frozen', False):
+        if getattr(sys, "frozen", False):
             # Running as PyInstaller executable
             app_dir = Path(sys.executable).parent
         else:
             # Running as Python script
             app_dir = Path(__file__).parent.parent
-        
+
         pyproject_path = app_dir / "pyproject.toml"
-        
+
         if pyproject_path.exists():
             with open(pyproject_path, "rb") as f:
                 data = tomllib.load(f)
@@ -35,36 +35,40 @@ def get_app_info():
     """
     try:
         # Get the project root directory
-        if getattr(sys, 'frozen', False):
+        if getattr(sys, "frozen", False):
             # Running as PyInstaller executable
             app_dir = Path(sys.executable).parent
         else:
             # Running as Python script
             app_dir = Path(__file__).parent.parent
-        
+
         pyproject_path = app_dir / "pyproject.toml"
-        
+
         if pyproject_path.exists():
             with open(pyproject_path, "rb") as f:
                 data = tomllib.load(f)
                 project_info = data.get("project", {})
                 return {
-                    "name": project_info.get("name", "FTIR Tools"),
+                    "name": project_info.get("name", "SpectraLab"),
                     "version": project_info.get("version", "Unknown"),
-                    "description": project_info.get("description", "FTIR Data Analysis Tool"),
-                    "python_requirement": project_info.get("requires-python", ">=3.12")
+                    "changes": project_info.get("changes", ""),
+                    "description": project_info.get(
+                        "description", "FTIR Data Analysis Tool"
+                    ),
+                    "python_requirement": project_info.get("requires-python", ">=3.12"),
                 }
         else:
             return {
                 "name": "FTIR Tools",
-                "version": "Unknown", 
+                "version": "Unknown",
+                "changes": "",
                 "description": "FTIR Data Analysis Tool",
-                "python_requirement": ">=3.12"
+                "python_requirement": ">=3.12",
             }
     except Exception:
         return {
             "name": "FTIR Tools",
             "version": "Unknown",
-            "description": "FTIR Data Analysis Tool", 
-            "python_requirement": ">=3.12"
+            "description": "FTIR Data Analysis Tool",
+            "python_requirement": ">=3.12",
         }

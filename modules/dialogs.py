@@ -15,7 +15,7 @@ from modules.version import get_app_info
 def show_version_dialog(parent):
     """
     Show Version dialog with detailed version information
-    
+
     Parameters:
     parent: Parent widget for the dialog
     """
@@ -26,19 +26,12 @@ def show_version_dialog(parent):
 <table style="margin: 10px 0;">
 <tr><td style="padding-right: 20px; font-weight: bold;">Application:</td><td>{app_info['name']}</td></tr>
 <tr><td style="padding-right: 20px; font-weight: bold;">Version:</td><td>{app_info['version']}</td></tr>
-<tr><td style="padding-right: 20px; font-weight: bold;">Python Requirement:</td><td>{app_info['python_requirement']}</td></tr>
 </table>
 <br>
-<h3>Key Features:</h3>
-<ul>
-<li>FTIR spectral data analysis from .jws files</li>
-<li>Interactive baseline correction with ALS algorithm</li>
-<li>Real-time visualization with matplotlib</li>
-<li>Data export to CSV and PNG formats</li>
-<li>Correlation analysis between spectra</li>
-</ul>
+<h3>Change Logs:</h3>
+<p>{app_info['changes']}</p>
 <br>
-<p><b>GitHub:</b> <a href="https://github.com/JRay-Lin/ftir-tools">https://github.com/JRay-Lin/ftir-tools</a></p>
+<p><b>GitHub:</b> <a href="https://github.com/JRay-Lin/SpectraLab">https://github.com/JRay-Lin/SpectraLab</a></p>
 """
 
         msg_box = QMessageBox(parent)
@@ -56,50 +49,17 @@ def show_version_dialog(parent):
         )
 
 
-def show_about_dialog(parent):
-    """
-    Show About dialog with application information
-    
-    Parameters:
-    parent: Parent widget for the dialog
-    """
-    try:
-        app_info = get_app_info()
-        about_text = f"""
-<h2>{app_info['name']}</h2>
-<p><b>Version:</b> {app_info['version']}</p>
-<p><b>Description:</b> {app_info['description']}</p>
-<p><b>Python Requirement:</b> {app_info['python_requirement']}</p>
-<br>
-<p>A tool for analyzing FTIR (Fourier Transform Infrared Spectroscopy) data from .jws files.</p>
-<br>
-<p><b>GitHub Repository:</b> <a href="https://github.com/JRay-Lin/ftir-tools">https://github.com/JRay-Lin/ftir-tools</a></p>
-<br>
-<p>© 2024 FTIR Tools Project</p>
-"""
-
-        msg_box = QMessageBox(parent)
-        msg_box.setWindowTitle("About FTIR Tools")
-        msg_box.setTextFormat(Qt.TextFormat.RichText)
-        msg_box.setText(about_text)
-        msg_box.setStandardButtons(QMessageBox.StandardButton.Ok)
-        msg_box.exec()
-
-    except Exception as e:
-        QMessageBox.warning(
-            parent, "Error", f"Could not display application information: {str(e)}"
-        )
-
-
 def open_manual(parent):
     """
     Open user manual in the default browser
-    
+
     Parameters:
     parent: Parent widget for error dialogs
     """
     try:
-        manual_url = "https://github.com/JRay-Lin/ftir-tools/blob/master/docs/manual_zh_tw.md"
+        manual_url = (
+            "https://github.com/JRay-Lin/spectraLab/blob/master/docs/manual_zh_tw.md"
+        )
         QDesktopServices.openUrl(QUrl(manual_url))
     except Exception as e:
         QMessageBox.warning(parent, "Error", f"Could not open manual: {str(e)}")
@@ -108,10 +68,10 @@ def open_manual(parent):
 def open_absorption_table(parent):
     """
     Open infrared spectroscopy absorption table in a new tab
-    
+
     Parameters:
     parent: Parent widget (should be FTIRAnalyzer instance)
-    
+
     Returns:
     bool: True if successful, False if tab already exists
     """
