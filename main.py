@@ -1,6 +1,5 @@
 import sys
 import os
-import pandas as pd
 import numpy as np
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
@@ -832,6 +831,7 @@ class FTIRAnalyzer(QMainWindow):
         # Update canvas
         self.canvas.draw()
 
+    # Help menu
     def show_version_dialog(self):
         """Show Version dialog with detailed version information"""
         from modules.dialogs import show_version_dialog
