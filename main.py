@@ -838,12 +838,6 @@ class FTIRAnalyzer(QMainWindow):
 
         show_version_dialog(self)
 
-    def show_about_dialog(self):
-        """Show About dialog with application information"""
-        from modules.dialogs import show_about_dialog
-
-        show_about_dialog(self)
-
     def open_manual(self):
         """Open user manual in the default browser"""
         from modules.dialogs import open_manual
