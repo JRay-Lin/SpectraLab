@@ -37,7 +37,7 @@ from modules.data_processing import preprocess_data
 class FTIRAnalyzer(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("FTIR Data Analysis Tool")
+        self.setWindowTitle("SpectraLab")
         self.setGeometry(100, 100, 1600, 800)
         # self.showFullScreen()
 
