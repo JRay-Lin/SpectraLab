@@ -144,10 +144,6 @@ class FTIRAnalyzer(QMainWindow):
 
         help_menu.addSeparator()
 
-        about_action = QAction("About", self)
-        about_action.triggered.connect(self.show_about_dialog)
-        help_menu.addAction(about_action)
-
         manual_action = QAction("User Manual", self)
         manual_action.triggered.connect(self.open_manual)
         help_menu.addAction(manual_action)
