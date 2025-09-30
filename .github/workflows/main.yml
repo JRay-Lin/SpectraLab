@@ -1,4 +1,4 @@
-name: Build Executables and Create Release for Windows and macOS
+name: Build SpectraLab Executables and Create Release for Windows and macOS
 
 on:
     workflow_dispatch:
@@ -93,7 +93,12 @@ jobs:
 
             - name: Build executable for Windows
               run: |
-                  uv run pyinstaller --noconsole --onefile --icon=icon/icon.ico --name "FTIR Tools" --exclude-module docs --exclude docs main.py
+                  uv run pyinstaller --noconsole --onedir --icon=icon/icon.ico --name "SpectraLab" --exclude-module docs --exclude docs main.py
+              shell: pwsh
+
+            - name: Zip Windows distribution folder
+              run: |
+                  Compress-Archive -Path "dist/SpectraLab/*" -DestinationPath "dist/SpectraLab-Windows.zip"
               shell: pwsh
 
             - name: Upload artifact
@@ -182,18 +187,19 @@ jobs:
 
             - name: Build executable for macOS
               run: |
-                  uv run pyinstaller --noconsole --onefile --icon=icon/icon.icns --name "FTIR Tools" --windowed --exclude-module docs --exclude docs main.py
+                  uv run pyinstaller --noconsole --onedir --icon=icon/icon.icns --name "SpectraLab" --windowed --exclude-module docs --exclude docs main.py
                   # If needed for .app bundle, additionally handle Info.plist
-                  if [ -d "dist/FTIR Tools.app" ]; then
-                    cp icon/icon.icns "dist/FTIR Tools.app/Contents/Resources/"
-                    plutil -replace CFBundleIconFile -string icon.icns "dist/FTIR Tools.app/Contents/Info.plist"
+                  if [ -d "dist/SpectraLab.app" ]; then
+                    cp icon/icon.icns "dist/SpectraLab.app/Contents/Resources/"
+                    plutil -replace CFBundleIconFile -string icon.icns "dist/SpectraLab.app/Contents/Info.plist"
                   fi
               shell: bash
 
             - name: Zip macOS .app bundle
               run: |
-                  if [ -d "dist/FTIR Tools.app" ]; then
-                    zip -r "dist/FTIR Tools.app.zip" "dist/FTIR Tools.app"
+                  cd dist
+                  if [ -d "SpectraLab.app" ]; then
+                    zip -r "SpectraLab-macOS.zip" "SpectraLab.app"
                   fi
               shell: bash
 
@@ -230,5 +236,5 @@ jobs:
                   draft: false
                   prerelease: false
                   files: |
-                      dist/windows/FTIR Tools.exe
-                      dist/macos/FTIR Tools.app.zip
+                      dist/windows/SpectraLab-Windows.zip
+                      dist/macos/SpectraLab-macOS.zip
